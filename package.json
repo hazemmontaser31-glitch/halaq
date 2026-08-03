@@ -10,7 +10,8 @@
     "start": "node server/server.js",
     "build": "cd client && npm install && CI=false npm run build",
     "migrate": "node server/migrations/migrate.js",
-    "seed": "node server/migrations/seed.js"
+    "seed": "node server/migrations/seed.js",
+    "reset-sales": "node server/migrations/reset-sales.js"
   },
   "keywords": ["pos", "barbershop", "cashier", "7alaq"],
   "author": "zo__tech",
