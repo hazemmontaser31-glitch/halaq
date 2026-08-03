@@ -13,6 +13,7 @@ import Products from './pages/Admin/Products';
 import Beverages from './pages/Admin/Beverages';
 import SalesReport from './pages/Admin/SalesReport';
 import ProductsProfit from './pages/Admin/ProductsProfit';
+import Users from './pages/Admin/Users';
 
 function App() {
   return (
@@ -127,6 +128,15 @@ function App() {
             element={
               <PrivateRoute requireAdmin={true}>
                 <ProductsProfit />
+              </PrivateRoute>
+            }
+          />
+          
+          <Route
+            path="/admin/users"
+            element={
+              <PrivateRoute requireAdmin={true}>
+                <Users />
               </PrivateRoute>
             }
           />

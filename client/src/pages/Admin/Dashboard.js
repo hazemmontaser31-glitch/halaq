@@ -4,7 +4,7 @@ import api from '../../utils/api';
 import toast from 'react-hot-toast';
 import { 
   FaMoneyBillWave, FaUsers, FaFileInvoice, FaExclamationTriangle,
-  FaCut, FaShoppingCart, FaChartLine, FaCalendarAlt
+  FaCut, FaShoppingCart, FaChartLine, FaCalendarAlt, FaUsersCog
 } from 'react-icons/fa';
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import Navbar from '../../components/Layout/Navbar';
@@ -227,6 +227,10 @@ const Dashboard = () => {
             <Link to="/admin/products-profit" className="quick-link-card">
               <FaChartLine className="link-icon" />
               <span>الأرباح</span>
+            </Link>
+            <Link to="/admin/users" className="quick-link-card">
+              <FaUsersCog className="link-icon" />
+              <span>إدارة المستخدمين</span>
             </Link>
           </div>
         </div>
