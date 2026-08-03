@@ -253,10 +253,11 @@ function Users() {
 
             <form onSubmit={handleSubmit}>
               <div className="form-group">
-                <label>اسم المستخدم *</label>
+                <label className="form-label">اسم المستخدم *</label>
                 <input
                   type="text"
                   name="username"
+                  className="form-input"
                   value={formData.username}
                   onChange={handleInputChange}
                   required
@@ -265,12 +266,13 @@ function Users() {
               </div>
 
               <div className="form-group">
-                <label>
+                <label className="form-label">
                   كلمة المرور {editingUser ? '(اتركها فارغة للإبقاء على كلمة المرور الحالية)' : '*'}
                 </label>
                 <input
                   type="password"
                   name="password"
+                  className="form-input"
                   value={formData.password}
                   onChange={handleInputChange}
                   required={!editingUser}
@@ -283,9 +285,10 @@ function Users() {
               </div>
 
               <div className="form-group">
-                <label>الصلاحية *</label>
+                <label className="form-label">الصلاحية *</label>
                 <select
                   name="role"
+                  className="form-select"
                   value={formData.role}
                   onChange={handleInputChange}
                   required
