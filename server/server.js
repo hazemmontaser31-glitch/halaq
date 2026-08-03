@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
+const path = require('path');
 require('dotenv').config();
 
 const app = express();
@@ -29,22 +30,33 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Root endpoint
-app.get('/', (req, res) => {
-  res.json({ 
-    success: true,
-    message: 'مرحباً بك في نظام كاشير الحلاق 💈',
-    version: '1.0.0',
-    endpoints: {
-      auth: '/api/auth',
-      customers: '/api/customers',
-      invoices: '/api/invoices',
-      services: '/api/services',
-      products: '/api/products',
-      reports: '/api/reports'
-    }
+// Serve React App in Production
+if (process.env.NODE_ENV === 'production') {
+  // Serve static files from React build
+  app.use(express.static(path.join(__dirname, '../client/build')));
+  
+  // Handle React routing, return all requests to React app
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
   });
-});
+} else {
+  // Root endpoint for development
+  app.get('/', (req, res) => {
+    res.json({ 
+      success: true,
+      message: 'مرحباً بك في نظام كاشير الحلاق 💈',
+      version: '1.0.0',
+      endpoints: {
+        auth: '/api/auth',
+        customers: '/api/customers',
+        invoices: '/api/invoices',
+        services: '/api/services',
+        products: '/api/products',
+        reports: '/api/reports'
+      }
+    });
+  });
+}
 
 // Error handling middleware
 app.use((err, req, res, next) => {
